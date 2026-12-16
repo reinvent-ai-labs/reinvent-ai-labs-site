@@ -1,4 +1,19 @@
+import { useState } from "react";
+
+export function ResearchRender({kind}:{kind:"arm"|"drone"}) {
+ const [missing,setMissing]=useState(false);
+ const arm=kind==="arm";
+ return <figure className="ral-research-render">
+   {!missing ? <img src={arm?"/orbit/robot-arm-4k.webp":"/orbit/drone-4k.webp"} alt={arm?"Concept rendering of a precision articulated robotic arm with a metal gripper in a research laboratory.":"Concept rendering of an aerial robot with a gimbaled camera and spatial sensing visualization."} width={4096} height={2305} loading="lazy" decoding="async" onError={()=>setMissing(true)}/> : <div className="ral-render-pending">Research concept render · asset pending</div>}
+   <figcaption className="ral-caption">{arm?"Embodied intelligence / manipulation":"Autonomous systems / aerial navigation"} · AI-generated concept render, not a laboratory prototype.</figcaption>
+ </figure>;
+}
+
 export function HardwareDiagram({kind="arm"}:{kind?:"arm"|"drone"|"speaker"}) {
+ if(kind !== "speaker") return <ResearchRender kind={kind}/>;
+ return <SpeakerSchematic/>;
+}
+function SpeakerSchematic(){const kind: "arm"|"drone"|"speaker" = "speaker" as "arm"|"drone"|"speaker";
  return <figure className="ral-art">
  <svg viewBox="0 0 600 390" role="img" aria-label={kind==="arm"?"Original schematic of an articulated robot arm":kind==="drone"?"Original schematic of an aerial robot with four rotors":"Original schematic of two unbranded speaker enclosures"}>
  <defs><pattern id={"grid-"+kind} width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="currentColor" strokeOpacity=".08"/></pattern></defs>
