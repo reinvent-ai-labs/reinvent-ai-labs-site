@@ -70,7 +70,7 @@ export function OrbitMethodStrip() {
     {steps.map(([title,description],i)=><li key={title}>
       <h3><span>{String(i+1).padStart(2,"0")} / </span>{title}</h3>
       <svg viewBox="0 0 240 100" role="img" aria-label={title+" conceptual illustration"}>
-        {i===0 ? <g stroke="#50545a" strokeWidth="1.6">{Array.from({length:61},(_,j)=>{const h=5+38*Math.abs(Math.sin(j*1.9))*Math.exp(-((j-30)/17)**2);return <path key={j} d={`M${15+j*3.5} ${50-h}v${h*2}`}/>;})}</g> :
+        {i===0 ? <g stroke="#50545a" strokeWidth="1.6">{Array.from({length:61},(_,j)=>{const h=5+38*Math.abs(Math.sin(j*1.9))*Math.exp(-(((j-30)/17)**2));return <path key={j} d={`M${15+j*3.5} ${50-h}v${h*2}`}/>;})}</g> :
         i===1 ? <g>{Array.from({length:128},(_,j)=><rect key={j} x={14+(j%16)*13.2} y={10+Math.floor(j/16)*10} width="11.5" height="8.5" fill="#252729" opacity={.10+.65*Math.abs(Math.sin(j*.61)*Math.cos(j*.13))}/>)}</g> :
         i===2 ? <g><path d="M24 14H215V87H24ZM84 14V55M153 14V64M24 64H85M154 64H215" fill="none" stroke="#a0a3a4" strokeWidth="1.4"/>{[1,2,3,4].map(n=><ellipse key={n} cx="133" cy="51" rx={n*16} ry={n*8} fill="#36DEDE" fillOpacity=".06" stroke="#13999d" strokeOpacity=".65"/>)}<circle cx="133" cy="51" r="3" fill="#151719"/></g> :
         <g>{Array.from({length:8},(_,j)=><ellipse key={j} cx="120" cy="50" rx={10+j*13.5} ry={4+j*5.8} stroke={j<3?"#FA8072":"#36DEDE"} fill={j===0?"#FA8072":"none"} fillOpacity=".3" strokeWidth="1.2" opacity={.88-j*.06}/>)}</g>}
