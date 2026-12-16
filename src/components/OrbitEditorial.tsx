@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { HardwareDiagram } from "@/components/ResearchVisuals";
 
 export function OrbitArtwork({ kind, eager = false }: { kind: "room" | "exploded"; eager?: boolean }) {
@@ -78,4 +79,27 @@ export function OrbitMethodStrip() {
       <p>{description}</p>
     </li>)}
   </ol>;
+}
+
+export function OrbitHero({ home = false }: { home?: boolean }) {
+  const base = home ? "/projects/orbit" : "";
+  return <section className="orbit-editorial-hero" aria-labelledby="orbit-title">
+    <figure className="orbit-hero-art"><OrbitArtwork kind="room" eager/></figure>
+    <div className="ral-wrap orbit-editorial-copy">
+      <h1 id="orbit-title">Sound<br/>follows you.</h1>
+      <p className="orbit-hero-kicker"><span aria-hidden="true">/</span> ORBIT / DISTRIBUTED SPATIAL INTELLIGENCE</p>
+      <p className="orbit-hero-description">Acoustic chirps + Wi-Fi CSI + probabilistic spatial estimation. Exploring adaptive audio that follows the listener in real time.</p>
+      <div className="ral-links orbit-hero-actions"><a href={base+"#demo"} className="orbit-primary">Explore demo ▶</a><a href={base+"#method"} className="orbit-secondary">Read research</a></div>
+    </div>
+    <div className="orbit-hero-tech" aria-label="Research methods">
+      {["Acoustic chirps","Wi-Fi CSI","Gaussian estimation","Adaptive audio"].map((label,i)=><div key={label}><svg viewBox="0 0 32 32" width="25" height="25" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.4">{i===0?<path d="M4 14v4m6-10v16m6-20v24m6-20v16m6-10v4"/>:i===1?<><path d="M3 11Q16 0 29 11M7 17Q16 9 25 17M12 22q4-4 8 0"/><circle cx="16" cy="27" r="1" fill="currentColor"/></>:i===2?<>{[[16,7],[9,15],[23,15],[4,24],[16,24],[28,24]].map(([x,y])=><circle key={x+":"+y} cx={x} cy={y} r="1.7" fill="currentColor"/>)}</>:<><circle cx="16" cy="16" r="10"/><circle cx="16" cy="16" r="3"/><path d="M16 2v8m0 12v8M2 16h8m12 0h8"/></>}</svg><span>{label}</span></div>)}
+    </div>
+    <div className="orbit-hero-legend"><span><i/> Gaussian uncertainty</span><span><i/> Adaptive audio concept</span></div>
+  </section>;
+}
+export function OrbitLandingSections({home=false}:{home?:boolean}) {
+  return <>
+    <section className="orbit-hardware-section" id="hardware" aria-labelledby="orbit-hardware-title"><div className="ral-wrap"><OrbitHardwareEditorial/></div></section>
+    <section className="orbit-method-section" id={home?"method":undefined}><div className="ral-wrap"><OrbitMethodStrip/><p className="orbit-disclaimer">AI-generated concept imagery · proposed hardware architecture and research methods, not measured results or an available product.</p>{home&&<Link className="ral-link mt-6" to="/projects/orbit">Explore the full Orbit research project ↗</Link>}</div></section>
+  </>;
 }

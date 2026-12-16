@@ -238,3 +238,41 @@
  .orbit-method-strip { grid-template-columns:1fr 1fr; }
 }
 @media(max-width:390px) { .orbit-method-strip { grid-template-columns:1fr; } }
+
+/* Orbit landing composition: the reference is the actual opening page. */
+.orbit-editorial-hero { min-height:clamp(600px,72vw,920px); height:auto; display:block; background:#fff; }
+.orbit-hero-art { inset:0; width:100%; height:100%; z-index:-1; }
+.orbit-hero-art .orbit-room-image { width:100%; height:100%; object-fit:cover; object-position: center 46%; }
+.orbit-hero-art::after { background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.97) 13%,rgba(255,255,255,.88) 23%,rgba(255,255,255,.40) 35%,transparent 57%); }
+.orbit-editorial-copy { padding-top:clamp(58px,6.9vw,108px); padding-bottom:180px; }
+.orbit-editorial-copy h1 { font-size:clamp(50px,6.1vw,92px); line-height:1.02; letter-spacing:-.035em; }
+.orbit-hero-kicker { margin-top:24px; font-size:clamp(10px,1vw,15px); line-height:1.5; max-width:42ch; }
+.orbit-hero-kicker span { color:#e87565; font-size:1.3em; }
+.orbit-hero-description { max-width:34ch; font-size:clamp(14px,1.15vw,17px); line-height:1.6; margin-top:24px; color:#16191a; }
+.orbit-hero-actions { gap:14px; margin-top:24px; }
+.orbit-primary,.orbit-secondary,.orbit-nav-cta { display:inline-flex; align-items:center; justify-content:center; font-size:13px; padding:11px 17px; min-height:43px; border-radius:3px; border:1px solid #1a1a1a; }
+.orbit-primary,.orbit-nav-cta { background:#f48c7d; border-color:#f48c7d; color:#111; }
+.orbit-secondary { background:rgba(255,255,255,.8); color:#111; }
+.orbit-primary:hover,.orbit-nav-cta:hover { background:#ffab9e; }
+.orbit-secondary:hover { background:#fff; }
+.orbit-hero-tech { position:absolute; bottom:38px; left:max(24px,calc((100% - 1440px)/2 + 36px)); display:flex; padding:8px 0; background:linear-gradient(90deg,rgba(255,255,255,.95),rgba(255,255,255,.65),transparent); max-width:95%; }
+.orbit-hero-tech>div { width:88px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:7px; font-size:11px; line-height:1.25; padding:0 9px; border-right:1px solid #bcbcbc; }
+.orbit-hero-tech>div:last-child { border:0; }
+.orbit-hero-legend { position:absolute; bottom:32px; right:32px; display:flex; flex-wrap:wrap; gap:14px; font-size:11px; background:rgba(255,255,255,.88); padding:10px 12px; }
+.orbit-hero-legend span { display:flex; align-items:center; gap:6px; }
+.orbit-hero-legend i { width:12px; height:12px; border-radius:50%; background:#36dede; display:inline-block; }
+.orbit-hero-legend span:nth-child(2) i { background:#fa8072; }
+.orbit-hardware-section { background:#fafaf8; padding:clamp(45px,6vw,85px) 0 24px; }
+.orbit-hardware-layout { grid-template-columns:minmax(0,.95fr) minmax(0,1.5fr) minmax(0,1fr); gap:clamp(16px,2.2vw,32px); }
+.orbit-hardware-layout .ral-title { font-size:clamp(24px,3.1vw,43px); line-height:1.12; }
+.orbit-hardware-layout .ral-kicker { font-size:clamp(14px,1.6vw,21px); margin-bottom:5px; }
+.orbit-hardware-layout .final-copy { font-size:14px; }
+.orbit-exploded-image { mix-blend-mode:multiply; }
+.orbit-bom { background:#fff; border-top:1px solid #bbb; padding:16px; }
+.orbit-bom li { padding:9px 0; }
+.orbit-method-section { padding:20px 0 50px; background:#fafaf8; }
+.orbit-method-section .orbit-method-strip { margin-top:0; gap:14px; padding:0; background:none; }
+.orbit-method-section .orbit-method-strip li { border:1px solid #e8e8e5; border-radius:5px; }
+.orbit-disclaimer { font-size:11px; color:#50545a; margin-top:20px; }
+@media(max-width:1050px){ .orbit-hardware-layout {grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);} .orbit-hero-legend{bottom:12px;right:16px;max-width:55%;} .orbit-hero-tech {bottom:26px;} }
+@media(max-width:760px){ .orbit-editorial-hero{display:flex;flex-direction:column;min-height:0;} .orbit-editorial-copy{order:0;padding-block:46px 25px;} .orbit-editorial-copy h1{font-size:clamp(42px,10vw,65px);} .orbit-hero-art{order:1;position:relative;inset:auto;width:100%;height:auto;z-index:0;} .orbit-hero-art .orbit-room-image{height:auto;object-fit:contain;} .orbit-hero-art::after{background:none;} .orbit-hero-tech{order:2;position:relative;inset:auto;justify-content:center;padding:20px 0;} .orbit-hero-legend{order:3;position:relative;inset:auto;max-width:100%;justify-content:center;} .orbit-hardware-layout{grid-template-columns:1fr;} .orbit-bom{grid-column:auto;} }
