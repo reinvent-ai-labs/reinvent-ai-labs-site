@@ -1,6 +1,7 @@
 import { pageMetadata } from "@/lib/metadata";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell, Section, Eyebrow } from "@/components/PageShell";
+import { RowanVoiceDemo } from "@/components/RowanVoiceDemo";
 import { VoiceOrb } from "@/components/VoiceOrb";
 
 export const Route = createFileRoute("/projects/voice")({
@@ -212,7 +213,7 @@ function VoicePage() {
           </div>
         </div>
       </Section>
-    </PageShell>
+    <Section><h2 className="ral-title mb-6">Inside Rowan / scripted demonstration</h2><RowanVoiceDemo/></Section></PageShell>
   );
 }
 

@@ -21,6 +21,22 @@ import { Route as ProjectsDocsRouteImport } from './routes/projects.docs'
 import { Route as ProjectsOpsRouteImport } from './routes/projects.ops'
 import { Route as ProjectsVoiceRouteImport } from './routes/projects.voice'
 
+import { Route as ResearchIndexRouteImport } from './routes/research.index'
+
+const ResearchIndexRoute = ResearchIndexRouteImport.update({ id: '/research/', path: '/research/', getParentRoute: () => rootRouteImport } as any)
+
+import { Route as ResearchDisciplineRouteImport } from './routes/research.$discipline'
+
+const ResearchDisciplineRoute = ResearchDisciplineRouteImport.update({ id: '/research/$discipline', path: '/research/$discipline', getParentRoute: () => rootRouteImport } as any)
+
+import { Route as EngineeringRouteImport } from './routes/engineering'
+
+const EngineeringRoute = EngineeringRouteImport.update({ id: '/engineering', path: '/engineering', getParentRoute: () => rootRouteImport } as any)
+
+import { Route as ProjectsOrbitRouteImport } from './routes/projects.orbit'
+
+const ProjectsOrbitRoute = ProjectsOrbitRouteImport.update({ id: '/projects/orbit', path: '/projects/orbit', getParentRoute: () => rootRouteImport } as any)
+
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -78,6 +94,10 @@ const ProjectsVoiceRoute = ProjectsVoiceRouteImport.update({
 } as any)
 
 export interface FileRoutesByFullPath {
+  '/projects/orbit': typeof ProjectsOrbitRoute
+  '/engineering': typeof EngineeringRoute
+  '/research/$discipline': typeof ResearchDisciplineRoute
+  '/research/': typeof ResearchIndexRoute
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
@@ -91,6 +111,10 @@ export interface FileRoutesByFullPath {
   '/projects/': typeof ProjectsIndexRoute
 }
 export interface FileRoutesByTo {
+  '/projects/orbit': typeof ProjectsOrbitRoute
+  '/engineering': typeof EngineeringRoute
+  '/research/$discipline': typeof ResearchDisciplineRoute
+  '/research': typeof ResearchIndexRoute
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
@@ -104,6 +128,10 @@ export interface FileRoutesByTo {
   '/projects': typeof ProjectsIndexRoute
 }
 export interface FileRoutesById {
+  '/projects/orbit': typeof ProjectsOrbitRoute
+  '/engineering': typeof EngineeringRoute
+  '/research/$discipline': typeof ResearchDisciplineRoute
+  '/research/': typeof ResearchIndexRoute
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
@@ -120,6 +148,10 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
+    | '/projects/orbit'
+    | '/engineering'
+    | '/research/$discipline'
+    | '/research/'
     | '/'
     | '/about'
     | '/contact'
@@ -133,6 +165,10 @@ export interface FileRouteTypes {
     | '/projects/'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/projects/orbit'
+    | '/engineering'
+    | '/research/$discipline'
+    | '/research'
     | '/'
     | '/about'
     | '/contact'
@@ -145,6 +181,10 @@ export interface FileRouteTypes {
     | '/projects/voice'
     | '/projects'
   id:
+    | '/projects/orbit'
+    | '/engineering'
+    | '/research/$discipline'
+    | '/research/'
     | '__root__'
     | '/'
     | '/about'
@@ -160,6 +200,10 @@ export interface FileRouteTypes {
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
+  ProjectsOrbitRoute: typeof ProjectsOrbitRoute
+  EngineeringRoute: typeof EngineeringRoute
+  ResearchDisciplineRoute: typeof ResearchDisciplineRoute
+  ResearchIndexRoute: typeof ResearchIndexRoute
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
@@ -175,6 +219,10 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/projects/orbit': { id: '/projects/orbit'; path: '/projects/orbit'; fullPath: '/projects/orbit'; preLoaderRoute: typeof ProjectsOrbitRouteImport; parentRoute: typeof rootRouteImport }
+    '/engineering': { id: '/engineering'; path: '/engineering'; fullPath: '/engineering'; preLoaderRoute: typeof EngineeringRouteImport; parentRoute: typeof rootRouteImport }
+    '/research/$discipline': { id: '/research/$discipline'; path: '/research/$discipline'; fullPath: '/research/$discipline'; preLoaderRoute: typeof ResearchDisciplineRouteImport; parentRoute: typeof rootRouteImport }
+    '/research/': { id: '/research/'; path: '/research'; fullPath: '/research/'; preLoaderRoute: typeof ResearchIndexRouteImport; parentRoute: typeof rootRouteImport }
     '/': {
       id: '/'
       path: '/'
@@ -256,6 +304,10 @@ declare module '@tanstack/react-router' {
 }
 
 const rootRouteChildren: RootRouteChildren = {
+  ProjectsOrbitRoute: ProjectsOrbitRoute,
+  EngineeringRoute: EngineeringRoute,
+  ResearchDisciplineRoute: ResearchDisciplineRoute,
+  ResearchIndexRoute: ResearchIndexRoute,
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,

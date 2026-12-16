@@ -541,7 +541,7 @@ const signals = [
   { label: "Activation", color: "bg-emerald-400/15 text-emerald-300 border-emerald-400/30" },
   { label: "Core Usage", color: "bg-primary/15 text-primary border-primary/40" },
   { label: "Collaboration", color: "bg-sky-400/15 text-sky-300 border-sky-400/30" },
-  { label: "Value Realization", color: "bg-violet-400/15 text-violet-300 border-violet-400/30" },
+  { label: "Value Realization", color: "bg-surface text-muted-foreground border-border" },
   // Soft Salmon — warm secondary accent on churn-adjacent signals
   {
     label: "Billing Intent",

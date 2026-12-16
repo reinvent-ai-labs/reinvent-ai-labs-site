@@ -1,75 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { Logo } from "./Logo";
-
 export function Footer() {
-  return (
-    <footer className="border-t border-border/60 bg-background">
-      <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 md:grid-cols-4">
-        <div className="md:col-span-2">
-          <Logo />
-          <p className="mt-4 max-w-md text-sm text-muted-foreground">
-            Open-source research on how robots perceive their surroundings, choose actions and
-            operate within the limits of their hardware.
-          </p>
-        </div>
-        <div>
-          <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Lab</div>
-          <ul className="mt-4 space-y-2 text-sm">
-            <li>
-              <Link to="/projects" className="text-foreground hover:text-primary">
-                Projects
-              </Link>
-            </li>
-            <li>
-              <Link to="/writing" className="text-foreground hover:text-primary">
-                Lab Notes
-              </Link>
-            </li>
-            <li>
-              <Link to="/about" className="text-foreground hover:text-primary">
-                About
-              </Link>
-            </li>
-            <li>
-              <Link to="/team" className="text-foreground hover:text-primary">
-                Our Team
-              </Link>
-            </li>
-            <li>
-              <Link to="/contact" className="text-foreground hover:text-primary">
-                Contact
-              </Link>
-            </li>
-          </ul>
-        </div>
-        <div>
-          <div className="text-xs uppercase tracking-[0.2em] text-[color:var(--accent-salmon)]">
-            Elsewhere
-          </div>
-          <ul className="mt-4 space-y-2 text-sm">
-            <li>
-              <a
-                href="https://github.com/reinvent-ai-labs"
-                target="_blank"
-                rel="noreferrer"
-                className="text-foreground transition-colors hover:text-[color:var(--accent-salmon)]"
-              >
-                GitHub
-              </a>
-            </li>
-          </ul>
-        </div>
-      </div>
-      <div className="border-t border-border/60">
-        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-6 py-6 text-xs text-muted-foreground md:flex-row md:items-center md:justify-between">
-          <div>© {new Date().getFullYear()} ReInvent AI Labs</div>
-          <div className="max-w-3xl leading-relaxed">
-            ReInvent AI Labs is an independent research and engineering laboratory. It is not
-            affiliated with, endorsed by, or sponsored by Amazon, Amazon Web Services, AWS, or AWS
-            re:Invent.
-          </div>
-        </div>
-      </div>
-    </footer>
-  );
+ return <footer className="border-t border-border"><div className="ral-wrap py-12">
+ <div className="ral-split items-start"><div><Logo/><p className="ral-copy">Let's ReInvent the Future.</p></div>
+ <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-6 gap-y-3 text-sm"><Link to="/research">Research</Link><Link to="/projects">Projects</Link><Link to="/engineering">Engineering</Link><Link to="/about">Lab</Link><Link to="/team">How we work</Link><Link to="/writing">Lab notes</Link><Link to="/contact">Contact</Link><a href="https://github.com/reinvent-ai-labs">GitHub ↗</a></nav></div>
+ <div className="mt-10 border-t border-border pt-5 text-xs text-muted-foreground">© {new Date().getFullYear()} ReInvent AI Labs. Independent research and engineering laboratory. Not affiliated with Amazon, AWS or AWS re:Invent.</div></div></footer>;
 }

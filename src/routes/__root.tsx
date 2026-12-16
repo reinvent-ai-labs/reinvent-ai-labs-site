@@ -150,20 +150,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "/apple-touch-icon.png?v=5",
       },
 
-      // Fonts
-      {
-        rel: "preconnect",
-        href: "https://fonts.googleapis.com",
-      },
-      {
-        rel: "preconnect",
-        href: "https://fonts.gstatic.com",
-        crossOrigin: "",
-      },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap",
-      },
+      // Self-hosted, licensed Departure Mono
+      { rel: "preload", href: "/fonts/DepartureMono-1.500.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" },
     ],
   }),
 

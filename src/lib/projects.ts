@@ -107,7 +107,7 @@ export const statusColor: Record<ProjectStatus, string> = {
   Building:
     "border-[color:var(--accent-salmon)]/50 bg-[color:var(--accent-salmon)]/10 text-[color:var(--accent-salmon)]",
   Planned: "border-border bg-surface text-muted-foreground",
-  Researching: "border-violet-400/30 bg-violet-400/10 text-violet-300",
+  Researching: "border-border bg-surface text-muted-foreground",
 };
 
 export const projectCategories = [

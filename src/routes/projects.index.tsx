@@ -2,6 +2,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { PageShell, Section, Eyebrow } from "@/components/PageShell";
+import { HardwareDiagram } from "@/components/ResearchVisuals";
 import { ProjectCard } from "@/components/ProjectCard";
 import { projects, projectCategories } from "@/lib/projects";
 
@@ -22,16 +23,14 @@ function ProjectsPage() {
   return (
     <PageShell>
       <Section>
-        <Eyebrow>System library</Eyebrow>
-        <h1 className="mt-4 max-w-3xl font-display text-4xl text-foreground md:text-6xl">
-          Research and software,{" "}
-          <span className="text-gradient-tiffany">in chronological order.</span>
-        </h1>
-        <p className="mt-6 max-w-2xl text-muted-foreground">
-          Earlier software records appear newest first, dated by their first entry in the site
-          source. Badges show the status at the time of documentation. Robotics releases will appear
-          here as evidence becomes available.
-        </p>
+        <Eyebrow>Projects / physical intelligence</Eyebrow>
+        <h1 className="ral-title mt-6">Research concepts and systems.</h1>
+        <article className="mt-10 border-y border-border py-8 ral-split">
+          <div><span className="ral-label">Research concept / prototype planned</span><h2 className="ral-title">Orbit</h2><p className="ral-copy">Sound that moves with you. Speaker reuse, authorized Wi-Fi measurements and probabilistic spatial awareness.</p><a href="/projects/orbit" className="ral-link mt-5">Explore the research ↗</a></div>
+          <HardwareDiagram kind="speaker"/>
+        </article>
+        <h2 className="ral-title mt-12">Software archive</h2>
+        <p className="ral-copy">Earlier software records appear newest first, dated by their first entry in the site source. Statuses reflect the time of documentation.</p>
 
         <div className="mt-10 flex flex-wrap gap-2">
           <button
