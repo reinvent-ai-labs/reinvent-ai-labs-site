@@ -1,63 +1,21 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { HardwareDiagram } from "@/components/ResearchVisuals";
+import { PixelOrbitScene, PixelExploded } from "./PixelOrbit";
+import { OrbitAssembly } from "./OrbitResearch";
 
-export function OrbitArtwork({ kind, eager = false }: { kind: "room" | "exploded"; eager?: boolean }) {
-  const [assetState, setAssetState] = useState<0 | 1 | 2>(0);
-  const room = kind === "room";
-  if (assetState === 2) {
-    return <div className="orbit-artwork-fallback"><HardwareDiagram kind="speaker"/><p className="ral-caption">Render asset not installed. See public/orbit/README.md.</p></div>;
-  }
-  return <img
-    className={room ? "orbit-room-image" : "orbit-exploded-image"}
-    src={room ? (assetState === 0 ? "/orbit/orbit-room-4k.webp" : "/orbit/orbit-room.webp") : (assetState === 0 ? "/orbit/orbit-exploded-4k.webp" : "/orbit/orbit-exploded.webp")}
-    alt={room ? "Concept rendering of four charcoal speakers surrounding a listener in a living room with cyan localization and coral audio field visualization." : "Conceptual exploded render showing a speaker cover, microphone ring, boards, driver set, power unit, structural frame, enclosure, grille and base."}
-    width={assetState === 0 ? (room ? 4096 : 3840) : 941}
-    height={assetState === 0 ? (room ? 2305 : 4798) : (room ? 777 : 891)}
-    loading={eager ? "eager" : "lazy"}
-    decoding="async"
-    onError={() => setAssetState(s => s === 0 ? 1 : 2)}
-  />;
+export function OrbitArtwork({kind}:{kind:"room"|"exploded";eager?:boolean}) {
+ return kind==="room"?<PixelOrbitScene/>:<PixelExploded/>;
 }
 
-const components = [
-  ["Top cover", "Matte metal / controls"],
-  ["Microphone array", "Multichannel sensing"],
-  ["Edge compute board", "Local inference and control"],
-  ["Wi-Fi module", "CSI-capable radio, subject to selection"],
-  ["Driver set", "Woofer and tweeter concept"],
-  ["Power module", "Power architecture to validate"],
-  ["Structural frame", "Internal assembly support"],
-  ["Acoustic enclosure", "Chamber and grille"],
-  ["Status ring", "Optional interface"],
-  ["Weighted base", "Mechanical support"],
-] as const;
-
 export function OrbitHardwareEditorial() {
-  const [detail, setDetail] = useState(false);
-  return <div className="orbit-hardware-layout">
-    <div className="orbit-hardware-intro">
-      <span className="ral-kicker">ORBIT / 001</span>
-      <h2 className="ral-title" id="orbit-hardware-title">Exploded hardware.</h2>
-      <p className="orbit-overline">SPEAKER NODE / CONCEPT ARCHITECTURE</p>
-      <p className="final-copy">A distributed edge-intelligence platform combining sensing, local compute and adaptive audio.</p>
-      <dl className="orbit-specs">
-        <div><dt>MIC ARRAY</dt><dd>Acoustic observations</dd></div>
-        <div><dt>ON-DEVICE AI</dt><dd>Spatial inference and control</dd></div>
-        <div><dt>Wi-Fi CSI</dt><dd>Candidate wireless measurements</dd></div>
-      </dl>
-    </div>
-    <figure className={`orbit-hardware-figure${detail ? " orbit-hardware-detail" : ""}`}>
-      <div className="orbit-hardware-stage"><OrbitArtwork kind="exploded"/></div>
-      <div className="orbit-hardware-stage-footer"><figcaption className="ral-caption">AI-generated industrial-design concept. Not CAD or an existing prototype.</figcaption><button type="button" className="orbit-secondary" aria-pressed={detail} onClick={()=>setDetail(v=>!v)}>{detail ? "Fit assembly" : "Inspect detail +"}</button></div>
-    </figure>
-    <div className="orbit-bom">
-      <h3>BOM / ORBIT 001</h3>
-      <p className="ral-caption">Proposed functional groups</p>
-      <ol>{components.map(([name,detail],i)=><li key={name}><span className="orbit-bom-number">{String(i+1).padStart(2,"0")}</span><div>{name}<small>{detail}</small></div></li>)}</ol>
-      <p className="ral-caption">Component selection, quantities, specifications and cost remain unverified.</p>
-    </div>
-  </div>;
+ return <div className="orbit-hardware-layout">
+  <div className="orbit-hardware-intro">
+   <span className="ral-kicker">ORBIT / 001 — HARDWARE</span>
+   <h2 className="ral-title" id="orbit-hardware-title">Intelligence, layer by layer.</h2>
+   <p className="final-copy">A distributed speaker architecture combining acoustic sensing, local compute and adaptive audio. Explore the proposed functional groups below.</p>
+  </div>
+  <OrbitAssembly/>
+ </div>;
 }
 
 const steps = [
@@ -84,8 +42,9 @@ export function OrbitMethodStrip() {
 
 export function OrbitHero({ home = false }: { home?: boolean }) {
   const base = home ? "/projects/orbit" : "";
+  const [position,setPosition]=useState(46);
   return <section className="orbit-editorial-hero" aria-labelledby="orbit-title">
-    <figure className="orbit-hero-art"><OrbitArtwork kind="room" eager/></figure>
+    <figure className="orbit-hero-art"><PixelOrbitScene t={position/100}/><label className="orbit-position-control">MOVE LISTENER <input type="range" min="0" max="100" value={position} onChange={e=>setPosition(Number(e.target.value))}/><span>{position}%</span></label></figure>
     <div className="ral-wrap orbit-editorial-copy">
       <h1 id="orbit-title">Sound<br/>follows you.</h1>
       <p className="orbit-hero-kicker"><span aria-hidden="true">/</span> ORBIT / DISTRIBUTED SPATIAL INTELLIGENCE</p>
@@ -101,6 +60,6 @@ export function OrbitHero({ home = false }: { home?: boolean }) {
 export function OrbitLandingSections({home=false}:{home?:boolean}) {
   return <>
     <section className="orbit-hardware-section" id="hardware" aria-labelledby="orbit-hardware-title"><div className="ral-wrap"><OrbitHardwareEditorial/></div></section>
-    <section className="orbit-method-section" id={home?"method":undefined}><div className="ral-wrap"><OrbitMethodStrip/><p className="orbit-disclaimer">AI-generated concept imagery · proposed hardware architecture and research methods, not measured results or an available product.</p>{home&&<Link className="ral-link mt-6" to="/projects/orbit">Explore the full Orbit research project ↗</Link>}</div></section>
+    <section className="orbit-method-section" id={home?"method":undefined}><div className="ral-wrap"><OrbitMethodStrip/><p className="orbit-disclaimer">Synthetic pixel-grid illustrations · proposed hardware architecture and research methods, not measured results or an available product.</p>{home&&<Link className="ral-link mt-6" to="/projects/orbit">Explore the full Orbit research project ↗</Link>}</div></section>
   </>;
 }

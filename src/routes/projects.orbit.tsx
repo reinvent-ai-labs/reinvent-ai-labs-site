@@ -1,13 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell } from "@/components/PageShell";
-import { OrbitExperience, OrbitAssembly } from "@/components/OrbitResearch";
+import { OrbitExperience } from "@/components/OrbitResearch";
 import { OrbitHero, OrbitLandingSections } from "@/components/OrbitEditorial";
 import { pageMetadata } from "@/lib/metadata";
 export const Route=createFileRoute("/projects/orbit")({head:()=>({meta:pageMetadata("Orbit / distributed spatial intelligence","Researching camera-free acoustic and wireless sensing for listener-aware audio.")}),component:Orbit});
 function Orbit(){return <PageShell>
  <OrbitHero/>
  <OrbitLandingSections/>
- <div className="ral-wrap"><details className="orbit-demo-details"><summary>Explore interactive assembly schematic</summary><OrbitAssembly/></details></div>
  <section className="final-chapter" id="method"><div className="ral-wrap"><span className="ral-kicker">02 / Method</span><h2 className="ral-title">From observations to a decision.</h2><p className="final-copy">Orbit investigates a motion prior and calibrated measurement models for acoustic chirps and Wi-Fi CSI. A Gaussian posterior represents estimated position and covariance; a mixture may represent ambiguity. Correlated errors require explicit modeling.</p><div className="ral-detail"><h2>Separate geometry, uncertainty and audio.</h2><p>The demo uses a synthetic room. Sparse RF and acoustic data do not establish photorealistic RGB reconstruction. The controller aims for listening consistency, not a perfectly isolated sound bubble. Distance-weighted crossfade is not beamforming. Precise synchronization, chirp audibility, transducer behavior, reflections and interference require validation.</p><h2>Practical first prototype.</h2><p>Ordinary Echo devices are not assumed to expose CSI, firmware, custom chirps or precise playback control. Test compatible radios, microphones and open endpoints first. Local sensing and control are separate from music delivery.</p></div></div></section>
  <section className="final-chapter" id="demo"><div className="ral-wrap"><span className="ral-kicker">03 / Interactive simulation</span><h2 className="ral-title">Explore the listening field.</h2><p className="final-copy">Move the synthetic listener and compare proposed sensing assumptions. This schematic runs locally without collecting sensor data or playing audio.</p><OrbitExperience/></div></section>
  <section className="final-chapter" id="comparison"><div className="ral-wrap"><span className="ral-kicker">04 / Synchronized comparison</span><h2 className="ral-title">One path. Two output policies.</h2><p className="final-copy">Compare fixed synchronized output with a synthetic adaptive gain rule. Both use the same listener position, sensing selection and timeline. No sound is played and no measurements are claimed.</p><OrbitExperience comparison/></div></section>
