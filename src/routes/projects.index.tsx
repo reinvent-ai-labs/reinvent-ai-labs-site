@@ -2,7 +2,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { PageShell, Section, Eyebrow } from "@/components/PageShell";
-import { HardwareDiagram } from "@/components/ResearchVisuals";
+import { OrbitArtwork } from "@/components/OrbitEditorial";
 import { ProjectCard } from "@/components/ProjectCard";
 import { projects, projectCategories } from "@/lib/projects";
 
@@ -27,7 +27,7 @@ function ProjectsPage() {
         <h1 className="ral-title mt-6">Research concepts and systems.</h1>
         <article className="mt-10 border-y border-border py-8 ral-split">
           <div><span className="ral-label">Research concept / prototype planned</span><h2 className="ral-title">Orbit</h2><p className="ral-copy">Sound follows you. Four-node audio, acoustic and wireless sensing, and probabilistic spatial awareness.</p><a href="/projects/orbit" className="ral-link mt-5">Explore the research ↗</a></div>
-          <HardwareDiagram kind="speaker"/>
+          <figure><OrbitArtwork kind="room"/><figcaption className="ral-caption">AI-generated concept visualization.</figcaption></figure>
         </article>
         <h2 className="ral-title mt-12">Software archive</h2>
         <p className="ral-copy">Earlier software records appear newest first, dated by their first entry in the site source. Statuses reflect the time of documentation.</p>
