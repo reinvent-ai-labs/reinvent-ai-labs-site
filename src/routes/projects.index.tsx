@@ -26,7 +26,7 @@ function ProjectsPage() {
         <Eyebrow>Projects / physical intelligence</Eyebrow>
         <h1 className="ral-title mt-6">Research concepts and systems.</h1>
         <article className="mt-10 border-y border-border py-8 ral-split">
-          <div><span className="ral-label">Research concept / prototype planned</span><h2 className="ral-title">Orbit</h2><p className="ral-copy">Sound that moves with you. Speaker reuse, authorized Wi-Fi measurements and probabilistic spatial awareness.</p><a href="/projects/orbit" className="ral-link mt-5">Explore the research ↗</a></div>
+          <div><span className="ral-label">Research concept / prototype planned</span><h2 className="ral-title">Orbit</h2><p className="ral-copy">Sound follows you. Four-node audio, acoustic and wireless sensing, and probabilistic spatial awareness.</p><a href="/projects/orbit" className="ral-link mt-5">Explore the research ↗</a></div>
           <HardwareDiagram kind="speaker"/>
         </article>
         <h2 className="ral-title mt-12">Software archive</h2>
@@ -35,7 +35,7 @@ function ProjectsPage() {
         <div className="mt-10 flex flex-wrap gap-2">
           <button
             onClick={() => setActive(null)}
-            className={`rounded-full border px-3.5 py-1.5 text-xs uppercase tracking-wider transition ${
+            className={`rounded-none border px-3.5 py-1.5 text-xs uppercase tracking-wider transition ${
               active === null
                 ? "border-primary/60 bg-primary/10 text-primary"
                 : "border-border text-muted-foreground hover:border-primary/40 hover:text-foreground"
@@ -47,7 +47,7 @@ function ProjectsPage() {
             <button
               key={c}
               onClick={() => setActive(c)}
-              className={`rounded-full border px-3.5 py-1.5 text-xs uppercase tracking-wider transition ${
+              className={`rounded-none border px-3.5 py-1.5 text-xs uppercase tracking-wider transition ${
                 active === c
                   ? "border-primary/60 bg-primary/10 text-primary"
                   : "border-border text-muted-foreground hover:border-primary/40 hover:text-foreground"
@@ -58,7 +58,7 @@ function ProjectsPage() {
           ))}
         </div>
 
-        <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-5 lg:grid-cols-2">
           {filtered.map((p) => (
             <ProjectCard key={p.slug} project={p} />
           ))}

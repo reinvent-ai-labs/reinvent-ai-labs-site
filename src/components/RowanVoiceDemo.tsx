@@ -40,9 +40,9 @@ type Glass = {
   r: number;
 };
 
-const CYAN = "#36DEDE";
-const SALMON = "#FA8072";
-const GREEN = "#54E38E";
+const CYAN = "#bababa";
+const SALMON = "#999999";
+const GREEN = "#bebebe";
 
 /* ============================================================
    CONVERSATION
@@ -616,10 +616,10 @@ export function RowanVoiceDemo() {
         "rgba(255,255,255,0.025)";
 
       ctx.fillStyle =
-        "rgba(9,13,18,0.52)";
+        "rgba(13,13,13,0.52)";
 
       ctx.strokeStyle =
-        "rgba(235,242,255,0.17)";
+        "rgba(241,241,241,0.17)";
 
       ctx.lineWidth =
         1;
@@ -698,22 +698,22 @@ export function RowanVoiceDemo() {
 
       cyanGradient.addColorStop(
         0,
-        "rgba(54,222,222,0.11)"
+        "rgba(186,186,186,0.11)"
       );
 
       cyanGradient.addColorStop(
         0.18,
-        "rgba(54,222,222,0.055)"
+        "rgba(186,186,186,0.055)"
       );
 
       cyanGradient.addColorStop(
         0.42,
-        "rgba(54,222,222,0.014)"
+        "rgba(186,186,186,0.014)"
       );
 
       cyanGradient.addColorStop(
         1,
-        "rgba(54,222,222,0)"
+        "rgba(186,186,186,0)"
       );
 
       ctx.fillStyle =
@@ -743,22 +743,22 @@ export function RowanVoiceDemo() {
 
       salmonGradient.addColorStop(
         0,
-        "rgba(250,128,114,0.105)"
+        "rgba(153,153,153,0.105)"
       );
 
       salmonGradient.addColorStop(
         0.18,
-        "rgba(250,128,114,0.052)"
+        "rgba(153,153,153,0.052)"
       );
 
       salmonGradient.addColorStop(
         0.42,
-        "rgba(250,128,114,0.013)"
+        "rgba(153,153,153,0.013)"
       );
 
       salmonGradient.addColorStop(
         1,
-        "rgba(250,128,114,0)"
+        "rgba(153,153,153,0)"
       );
 
       ctx.fillStyle =
@@ -1213,7 +1213,7 @@ export function RowanVoiceDemo() {
             );
 
           ctx.fillStyle =
-            `rgba(247,248,250,${
+            `rgba(248,248,248,${
               eased *
               globalOpacity
             })`;
@@ -1530,28 +1530,28 @@ export function RowanVoiceDemo() {
       if (
         type === "key"
       ) {
-        return `rgba(54,222,222,${opacity})`;
+        return `rgba(186,186,186,${opacity})`;
       }
 
       if (
         type === "string"
       ) {
-        return `rgba(250,128,114,${opacity})`;
+        return `rgba(153,153,153,${opacity})`;
       }
 
       if (
         type === "number"
       ) {
-        return `rgba(165,214,255,${opacity})`;
+        return `rgba(207,207,207,${opacity})`;
       }
 
       if (
         type === "boolean"
       ) {
-        return `rgba(84,227,142,${opacity})`;
+        return `rgba(190,190,190,${opacity})`;
       }
 
-      return `rgba(180,188,198,${opacity})`;
+      return `rgba(187,187,187,${opacity})`;
     }
 
     /* ========================================================
@@ -1609,7 +1609,7 @@ export function RowanVoiceDemo() {
         `700 ${fontSize}px -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif`;
 
       ctx.fillStyle =
-        `rgba(247,248,250,${entrance})`;
+        `rgba(248,248,248,${entrance})`;
 
       ctx.fillText(
         "Sending to restaurant POS",
@@ -1632,7 +1632,7 @@ export function RowanVoiceDemo() {
         `400 14px -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif`;
 
       ctx.fillStyle =
-        `rgba(185,192,201,${
+        `rgba(191,191,191,${
           entrance *
           0.72
         })`;
@@ -1695,10 +1695,10 @@ export function RowanVoiceDemo() {
         12;
 
       ctx.shadowColor =
-        "rgba(84,227,142,0.42)";
+        "rgba(190,190,190,0.42)";
 
       ctx.strokeStyle =
-        `rgba(84,227,142,${
+        `rgba(190,190,190,${
           circleProgress
         })`;
 
@@ -1782,7 +1782,7 @@ export function RowanVoiceDemo() {
         `700 ${titleSize}px -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif`;
 
       ctx.fillStyle =
-        `rgba(247,248,250,${textProgress})`;
+        `rgba(248,248,248,${textProgress})`;
 
       ctx.fillText(
         "Order sent",
@@ -1802,7 +1802,7 @@ export function RowanVoiceDemo() {
         `400 ${subSize}px -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif`;
 
       ctx.fillStyle =
-        `rgba(185,192,201,${
+        `rgba(191,191,191,${
           textProgress *
           0.90
         })`;
@@ -1817,7 +1817,7 @@ export function RowanVoiceDemo() {
         `500 9.5px SFMono-Regular, Menlo, Monaco, Consolas, monospace`;
 
       ctx.fillStyle =
-        `rgba(84,227,142,${
+        `rgba(190,190,190,${
           textProgress *
           0.90
         })`;
@@ -1978,7 +1978,7 @@ export function RowanVoiceDemo() {
         opacity;
 
       ctx.fillStyle =
-        "#F8F9FA";
+        "#f9f9f9";
 
       ctx.beginPath();
 
@@ -2002,7 +2002,7 @@ export function RowanVoiceDemo() {
         54;
 
       ctx.strokeStyle =
-        "#0A0E12";
+        "#0d0d0d";
 
       ctx.lineWidth =
         2;
@@ -2122,22 +2122,22 @@ export function RowanVoiceDemo() {
 
         gradient.addColorStop(
           0.22,
-          "#5BE7E7"
+          "#c9c9c9"
         );
 
         gradient.addColorStop(
           0.40,
-          "#C0F0EA"
+          "#e5e5e5"
         );
 
         gradient.addColorStop(
           0.51,
-          "#F4E5DE"
+          "#e8e8e8"
         );
 
         gradient.addColorStop(
           0.65,
-          "#FFB0A4"
+          "#c0c0c0"
         );
 
         gradient.addColorStop(
@@ -2165,7 +2165,7 @@ export function RowanVoiceDemo() {
 
         gradient.addColorStop(
           0.5,
-          "#F4E5DE"
+          "#e8e8e8"
         );
 
         gradient.addColorStop(
@@ -2192,7 +2192,7 @@ export function RowanVoiceDemo() {
           : 3;
 
       ctx.shadowColor =
-        "rgba(255,180,170,0.36)";
+        "rgba(195,195,195,0.36)";
 
       ctx.beginPath();
 

@@ -35,7 +35,7 @@ function WritingPage() {
         <div className="mt-10 flex flex-wrap gap-2">
           <button
             onClick={() => setActive(null)}
-            className={`rounded-full border px-3.5 py-1.5 text-xs uppercase tracking-wider transition ${
+            className={`rounded-none border px-3.5 py-1.5 text-xs uppercase tracking-wider transition ${
               active === null
                 ? "border-primary/60 bg-primary/10 text-primary"
                 : "border-border text-muted-foreground hover:border-primary/40 hover:text-foreground"
@@ -47,7 +47,7 @@ function WritingPage() {
             <button
               key={c}
               onClick={() => setActive(c)}
-              className={`rounded-full border px-3.5 py-1.5 text-xs uppercase tracking-wider transition ${
+              className={`rounded-none border px-3.5 py-1.5 text-xs uppercase tracking-wider transition ${
                 active === c
                   ? "border-primary/60 bg-primary/10 text-primary"
                   : "border-border text-muted-foreground hover:border-primary/40 hover:text-foreground"
@@ -58,11 +58,11 @@ function WritingPage() {
           ))}
         </div>
 
-        <div className="mt-10 grid gap-5 md:grid-cols-2">
+        <div className="mt-10 border-t border-border">
           {filtered.map((p) => (
-            <article key={p.slug} className="card-surface card-hover flex h-full flex-col p-6">
+            <article key={p.slug} className="border-b border-border py-8">
               <div className="flex items-center justify-between text-xs">
-                <span className="rounded-full border border-primary/40 bg-primary/10 px-2.5 py-1 uppercase tracking-wider text-primary">
+                <span className="rounded-none border border-primary/40 bg-primary/10 px-2.5 py-1 uppercase tracking-wider text-primary">
                   {p.category}
                 </span>
                 <span className="text-muted-foreground">{p.date}</span>

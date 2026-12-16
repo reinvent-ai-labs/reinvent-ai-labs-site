@@ -4,13 +4,13 @@ import { statusColor, type Project } from "@/lib/projects";
 export function ProjectCard({ project }: { project: Project }) {
   return (
     <div className="card-surface card-hover group flex h-full flex-col p-6">
-      <div className="flex items-start justify-between gap-4">
+      <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <div className="font-display text-xl text-foreground">{project.name}</div>
           <p className="mt-1 text-sm text-muted-foreground">{project.tagline}</p>
         </div>
         <span
-          className={`shrink-0 rounded-full border px-2.5 py-1 text-[10px] uppercase tracking-wider ${statusColor[project.status]}`}
+          className={`shrink-0 rounded-none border px-2.5 py-1 text-[10px] uppercase tracking-wider ${statusColor[project.status]}`}
         >
           {project.status}
         </span>

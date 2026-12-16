@@ -538,7 +538,7 @@ function PreviewTaxonomy() {
 }
 
 const signals = [
-  { label: "Activation", color: "bg-emerald-400/15 text-emerald-300 border-emerald-400/30" },
+  { label: "Activation", color: "bg-surface text-muted-foreground border-border" },
   { label: "Core Usage", color: "bg-primary/15 text-primary border-primary/40" },
   { label: "Collaboration", color: "bg-sky-400/15 text-sky-300 border-sky-400/30" },
   { label: "Value Realization", color: "bg-surface text-muted-foreground border-border" },
