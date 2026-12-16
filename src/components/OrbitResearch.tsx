@@ -1,17 +1,8 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { PixelOrbitScene, PixelExploded, orbitNodes, orbitListener, type PixelMode } from "./PixelOrbit";
+import { PixelOrbitScene, PixelExploded, orbitGains, orbitGainPercentages, type PixelMode } from "./PixelOrbit";
 
 type Mode = PixelMode;
-const nodes = orbitNodes;
 const nodeNames = ["A","B","C","D"];
-const listener = orbitListener;
-function weights(t:number,adaptive:boolean) {
-  if(!adaptive)return [0.25,0.25,0.25,0.25];
-  const p=listener(t);
-  const scores=nodes.map(n=>Math.exp(-((n.x-p.x)**2+(n.y-p.y)**2)/(2*175**2)));
-  const total=scores.reduce((a,b)=>a+b,0);
-  return scores.map(s=>s/total);
-}
 function usePlayback(seconds=9) {
  const [t,setT]=useState(.28);
  const [playing,setPlaying]=useState(false);
@@ -38,7 +29,8 @@ function usePlayback(seconds=9) {
 }
 function Room({t,mode,adaptive}:{t:number;mode:Mode;adaptive:boolean}) {return <PixelOrbitScene t={t} mode={mode} adaptive={adaptive}/>;}
 function GainReadout({t,adaptive}:{t:number;adaptive:boolean}) {
- return <div className="final-node-gains">{weights(t,adaptive).map((v,i)=><div key={i}>Node {nodeNames[i]} · {Math.round(v*100)}%<div className="ral-gain" aria-hidden="true"><span style={{width:v*100+"%"}}/></div></div>)}</div>;
+ const gains=orbitGains(t,adaptive), percentages=orbitGainPercentages(gains);
+ return <div className="final-node-gains">{gains.map((v,i)=><div key={i}>Node {nodeNames[i]} · {percentages[i]}%<div className="ral-gain orbit-output-gain" aria-hidden="true"><span style={{width:v*100+"%"}}/></div></div>)}</div>;
 }
 export function OrbitExperience({comparison=false}:{comparison?:boolean}) {
  const {t,setT,playing,setPlaying,ref}=usePlayback();
@@ -58,7 +50,7 @@ export function OrbitExperience({comparison=false}:{comparison?:boolean}) {
  <fieldset><legend>Sensing model</legend>{(["acoustic","wifi","fused"] as const).map(m=><button key={m} type="button" aria-pressed={m===mode} onClick={()=>setMode(m)}>{m==="wifi"?"Wi-Fi":m==="fused"?"Fused":"Acoustic"}</button>)}</fieldset>
  {!comparison&&<button type="button" aria-pressed={adaptive} onClick={()=>setAdaptive(v=>!v)}>{adaptive?"Adaptive output":"Fixed output"}</button>}
  </div>
- <p className="ral-caption"><strong>Legend:</strong> cyan dithered Gaussian — synthetic position uncertainty; salmon dithered field — illustrative listening region, not a measured acoustic field. Neutral percentages are normalized distance-based contributions. Fusion uses a deliberately narrower synthetic covariance, not evidence of an advantage.</p>
+ <p className="ral-caption"><strong>Legend:</strong> cyan — synthetic localization and sparse reconstruction samples; salmon — illustrative output-energy rings and listening region. Ring density, reach and brightness follow the same normalized distance-based contributions shown in the readout. These are visual metaphors for mixing, not measured acoustic fields or beamforming. Fusion uses a deliberately narrower synthetic covariance, not evidence of an advantage.</p>
  </div>;
 }
 

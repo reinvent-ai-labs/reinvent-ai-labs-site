@@ -44,7 +44,7 @@ export function OrbitHero({ home = false }: { home?: boolean }) {
   const base = home ? "/projects/orbit" : "";
   const [position,setPosition]=useState(46);
   return <section className="orbit-editorial-hero" aria-labelledby="orbit-title">
-    <figure className="orbit-hero-art"><PixelOrbitScene t={position/100}/><label className="orbit-position-control">MOVE LISTENER <input type="range" min="0" max="100" value={position} onChange={e=>setPosition(Number(e.target.value))}/><span>{position}%</span></label></figure>
+    <figure className="orbit-hero-art"><PixelOrbitScene t={position/100}/><label className="orbit-position-control">MOVE LISTENER <input type="range" min="0" max="100" value={position} onChange={e=>setPosition(Number(e.target.value))}/><span>{position}%</span></label><figcaption className="orbit-scene-note">Synthetic Gaussian scene · speaker percentages show relative output contribution, not measured sound pressure.</figcaption></figure>
     <div className="ral-wrap orbit-editorial-copy">
       <h1 id="orbit-title">Sound<br/>follows you.</h1>
       <p className="orbit-hero-kicker"><span aria-hidden="true">/</span> ORBIT / DISTRIBUTED SPATIAL INTELLIGENCE</p>
@@ -54,7 +54,7 @@ export function OrbitHero({ home = false }: { home?: boolean }) {
     <div className="orbit-hero-tech" aria-label="Research methods">
       {["Acoustic chirps","Wi-Fi CSI","Gaussian estimation","Adaptive audio"].map((label,i)=><div key={label}><svg viewBox="0 0 32 32" width="25" height="25" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.4">{i===0?<path d="M4 14v4m6-10v16m6-20v24m6-20v16m6-10v4"/>:i===1?<><path d="M3 11Q16 0 29 11M7 17Q16 9 25 17M12 22q4-4 8 0"/><circle cx="16" cy="27" r="1" fill="currentColor"/></>:i===2?<>{[[16,7],[9,15],[23,15],[4,24],[16,24],[28,24]].map(([x,y])=><circle key={x+":"+y} cx={x} cy={y} r="1.7" fill="currentColor"/>)}</>:<><circle cx="16" cy="16" r="10"/><circle cx="16" cy="16" r="3"/><path d="M16 2v8m0 12v8M2 16h8m12 0h8"/></>}</svg><span>{label}</span></div>)}
     </div>
-    <div className="orbit-hero-legend"><span><i/> Gaussian uncertainty</span><span><i/> Adaptive audio concept</span></div>
+    <div className="orbit-hero-legend"><span><i/> Localization / reconstruction</span><span><i/> Adaptive speaker output</span></div>
   </section>;
 }
 export function OrbitLandingSections({home=false}:{home?:boolean}) {

@@ -235,3 +235,6 @@
 @media(max-width:760px){.orbit-editorial-hero{grid-template-columns:1fr;grid-template-areas:"copy" "art" "legend" "tech";min-height:0;padding:52px 22px 46px;gap:24px;}.orbit-editorial-copy h1{font-size:clamp(43px,10vw,68px);}.orbit-hero-legend{justify-content:flex-start;}.orbit-hero-tech{width:100%;}.orbit-hardware-section>.ral-wrap{padding-inline:20px;}.orbit-pixel-assembly-layout{gap:25px;}}
 @media(max-width:390px){.orbit-method-strip{grid-template-columns:1fr;}}
 @media(prefers-reduced-motion:reduce){.ral-pixel-layer{transition:none;}}
+
+.orbit-output-gain>span{background:#FA8072;}
+.orbit-scene-note{font-size:11px;color:#50545a;line-height:1.6;}
